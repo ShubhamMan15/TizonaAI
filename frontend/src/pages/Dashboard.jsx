@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import { useDashboard } from "../hooks/useDashboard";
 
 import {
     PieChart,
@@ -21,96 +21,26 @@ import StatCard from "../components/ui/StatCard";
 
 import "../App.css";
 
-const API_BASE = "http://127.0.0.1:8000/api";
-
 function Dashboard() {
 
-    const [stats, setStats] = useState(null);
-    const [topIocs, setTopIocs] = useState([]);
-    const [threatSummary, setThreatSummary] = useState({});
-    const [recentInvestigations, setRecentInvestigations] = useState([]);
+    const {
+        stats,
+        topIocs,
+        threatSummary,
+        recentInvestigations,
+        lastUpdated,
+        loadDashboard
+    } = useDashboard();
+
     const [investigationReport, setInvestigationReport] = useState(null);
 
-    const [lastUpdated, setLastUpdated] = useState("");
-
     const [search, setSearch] = useState("");
-
     const [riskFilter, setRiskFilter] = useState("ALL");
-
     const [typeFilter, setTypeFilter] = useState("ALL");
-
     const [reputationFilter, setReputationFilter] = useState("ALL");
-
-    const loadDashboard = async () => {
-
-        try {
-
-            const [
-                statsRes,
-                topRes,
-                summaryRes,
-                recentRes
-            ] = await Promise.all([
-
-                axios.get(`${API_BASE}/dashboard/stats`),
-
-                axios.get(`${API_BASE}/dashboard/top-iocs`),
-
-                axios.get(`${API_BASE}/dashboard/threat-summary`),
-
-                axios.get(`${API_BASE}/dashboard/recent-investigations`)
-
-            ]);
-
-            setStats(statsRes.data);
-
-            setTopIocs(
-                topRes.data.top_iocs || []
-            );
-
-            setThreatSummary(
-                summaryRes.data.ioc_type_distribution || {}
-            );
-
-            setRecentInvestigations(
-                recentRes.data.recent_investigations || []
-            );
-
-            setLastUpdated(
-                new Date().toLocaleTimeString()
-            );
-
-        } catch (error) {
-
-            console.error(
-                "Dashboard Error:",
-                error
-            );
-
-        }
-
-    };
-
-    useEffect(() => {
-
-        loadDashboard();
-
-        const interval = setInterval(() => {
-
-            loadDashboard();
-
-        }, 30000);
-
-        return () => clearInterval(interval);
-
-    }, []);
-
     const handleInvestigationResult = (report) => {
-
-        setInvestigationReport(report);
-
-        loadDashboard();
-
+    setInvestigationReport(report);
+    loadDashboard();
     };
 
     const pieData = Object.entries(
