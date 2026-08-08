@@ -1,36 +1,39 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from app.services.gemini_service import ask_gemini
+from app.services.ai.router import ask_ai
 
 router = APIRouter()
 
 
 class ChatRequest(BaseModel):
     message: str
+    provider: str = "ollama"
 
 
 class ChatResponse(BaseModel):
     question: str
     answer: str
+    provider: str
 
 
 @router.post("/assistant/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
-    """
-    Send the user's message to Gemini and return the AI response.
-    """
 
     try:
-        answer = ask_gemini(request.message)
+        answer = ask_ai(
+            request.message,
+            request.provider
+        )
 
         return ChatResponse(
             question=request.message,
-            answer=answer
+            answer=answer,
+            provider=request.provider
         )
 
     except Exception as e:
         raise HTTPException(
             status_code=500,
-            detail=f"Gemini error: {str(e)}"
+            detail=f"AI provider error: {str(e)}"
         )

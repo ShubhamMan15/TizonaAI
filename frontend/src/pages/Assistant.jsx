@@ -36,7 +36,8 @@ function Assistant() {
 
         try {
             console.log("Sending:", {
-                message: message
+                message: message,
+                provider: provider
             });
 
             const response = await axios.post(
