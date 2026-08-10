@@ -1,7 +1,7 @@
 import requests
 
-from app.core.config import settings
-from app.services.ai.prompt import SOC_SYSTEM_PROMPT
+from backend.app.core.config import settings
+from backend.app.services.ai.prompt import SOC_SYSTEM_PROMPT
 
 GEMINI_URL = (
     "https://generativelanguage.googleapis.com/"

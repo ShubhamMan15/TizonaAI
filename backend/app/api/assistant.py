@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from app.services.ai.router import ask_ai
+from backend.app.services.ai.router import ask_ai
 
 router = APIRouter()
 

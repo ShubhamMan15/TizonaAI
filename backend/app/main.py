@@ -1,20 +1,20 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.db.database import Base, engine
-from app.models.investigation import Investigation
+from backend.app.db.database import Base, engine
+from backend.app.models.investigation import Investigation
 
 # API Routers
-from app.api.enrich import router as enrich_router
-from app.api.health import router as health_router
-from app.api.ioc import router as ioc_router
-from app.api.investigations import router as investigations_router
-from app.api.dashboard import router as dashboard_router
-from app.api.threat_intelligence import router as threat_router
-from app.api.mitre import router as mitre_router
-from app.api.assistant import router as assistant_router
+from backend.app.api.enrich import router as enrich_router
+from backend.app.api.health import router as health_router
+from backend.app.api.ioc import router as ioc_router
+from backend.app.api.investigations import router as investigations_router
+from backend.app.api.dashboard import router as dashboard_router
+from backend.app.api.threat_intelligence import router as threat_router
+from backend.app.api.mitre import router as mitre_router
+from backend.app.api.assistant import router as assistant_router
 
-from app.core.config import settings
+from backend.app.core.config import settings
 
 # Create database tables
 Base.metadata.create_all(bind=engine)

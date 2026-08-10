@@ -1,6 +1,6 @@
-from app.services.ai.gemini_provider import ask_gemini
-from app.services.ai.ollama_provider import ask_ollama
-from app.services.ai.prompt import SOC_SYSTEM_PROMPT
+from backend.app.services.ai.gemini_provider import ask_gemini
+from backend.app.services.ai.ollama_provider import ask_ollama
+from backend.app.services.ai.prompt import SOC_SYSTEM_PROMPT
 
 
 def build_prompt(user_prompt: str) -> str:
@@ -10,11 +10,12 @@ def build_prompt(user_prompt: str) -> str:
 USER REQUEST:
 {user_prompt}
 
-Provide a clear, accurate, practical cybersecurity response.
+Answer clearly and practically.
 """
 
 
-def ask_ai(prompt: str, provider: str = "ollama") -> str:
+def ask_ai(prompt: str, provider: str = "ollama"):
+
     provider = provider.lower().strip()
 
     final_prompt = build_prompt(prompt)
